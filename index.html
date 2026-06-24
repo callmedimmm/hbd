@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/flower-left.svg" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&family=Pacifico&display=swap" rel="stylesheet">
+    </head>
+<body class="light-mode" data-theme="light">
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+    
+
+     <!-- Music Player -->
+    <div class="music-player" id="music-player">
+        <button class="music-toggle" id="music-toggle">
+            <svg class="play-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M8 5v14l11-7z" fill="currentColor"/>
+            </svg>
+            <svg class="pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+                <path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>
+            </svg>
+        </button>
+        <div class="music-info">
+            <div class="music-title">Happy Birthday Song 🎂</div>
+            <div class="music-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="music-time">
+                    <span id="current-time">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+        </div>
+        <div class="music-controls">
+            <button class="volume-btn" id="volume-btn">
+                <svg class="volume-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <svg class="mute-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display: none;">
+                    <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70">
+        </div>
+    </div>
+    
+    <audio id="birthday-audio" loop preload="auto">
+
+        <source src="audio/birthday-song.mp3" type="audio/mpeg">
+        
+    </audio>
+    
+    <!-- Audio Error Alert -->
+    <div class="audio-error" id="audio-error" style="display: none;">
+        <div class="error-content">
+            <h3>⚠️ Music File Not Found</h3>
+            <p>Lagu tidak ditemukan. Pastikan file <strong>birthday-song.mp3</strong> ada di folder yang sama dengan index.html</p>
+            <button onclick="document.getElementById('audio-error').style.display='none'">Close</button>
+        </div>
+    </div>
+    
+
+
+    <!-- Theme Transition Overlay -->
+    <div class="theme-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">🎂 Happy Birthday</div>
+            <div class="nav-links">
+                <a href="#gallery">Gallery</a>
+                <a href="#memories">Memories</a>
+                <a href="#wishes">Wishes</a>
+                <a href="#celebration">Celebration</a>
+            </div>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - LIGHT MODE -->
+    <section class="hero" data-theme-section="light" data-transition="fade">
+        <div class="hero-background">
+            <div class="floating-balloon balloon-1">🎈</div>
+            <div class="floating-balloon balloon-2">🎈</div>
+            <div class="floating-balloon balloon-3">🎈</div>
+            <div class="floating-balloon balloon-4">🎉</div>
+            <div class="floating-balloon balloon-5">✨</div>
+            <div class="floating-balloon balloon-6">🎁</div>
+        </div>
+        <div class="hero-content">
+            <div class="birthday-badge">🎉 It's Your Special Day! 🎉</div>
+            <h1 class="hero-title">
+                <span class="line">Happy Birthday</span>
+                <span class="line highlight">Raesa Mega Utami</span>
+            </h1>
+            <p class="hero-subtitle">Today we celebrate you, your journey, your smile, and all the joy you bring to our lives. Here's to another year of incredible memories and adventures!</p>
+            <div class="hero-buttons">
+                  
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+
+
+   <!-- ===== REPLACE GALLERY SECTION dengan ini ===== -->
+
+    <!-- Birthday Person Photo Gallery - 4 FOTO ACAK -->
+    <section id="gallery" class="gallery-section" data-theme-section="dark" data-transition="slide">
+        <div class="gallery-header">
+            <span class="section-label">Photo Gallery</span>
+            <h2 class="section-title">Memory Wall 📸</h2>
+            <p class="gallery-intro">Captured moments, cherished forever ✨</p>
+        </div>
+
+        <!-- Hanging String -->
+        <div class="hanging-string-main"></div>
+
+        <!-- Polaroid Photos - RANDOM PLACEMENT -->
+        <div class="polaroid-wall">
+            <!-- Photo 1 - Top Left -->
+            <div class="polaroid-photo scattered" data-animation="swing-in" style="--delay: 5s; --rotation: -8deg; --top: 15%; --left: 10%;">
+                <div class="photo-clip">📎</div>
+                <div class="polaroid-frame">
+                    <img src="img/foto4.jpg" alt="Photo 1">
+                    <div class="polaroid-caption">Jujur kasian sama kucingnya</div>
+                </div>
+            </div>
+
+            <!-- Photo 2 - Top Right -->
+            <div class="polaroid-photo scattered" data-animation="swing-in" style="--delay: 5s; --rotation: 5deg; --top: 20%; --left: 60%;">
+                <div class="photo-clip">📎</div>
+                <div class="polaroid-frame">
+                    <img src="img/foto6.jpg" alt="Photo 2">
+                    <div class="polaroid-caption">Pas masih Imut-imut</div>
+                </div>
+            </div>
+
+            <!-- Photo 3 - Bottom Left -->
+            <div class="polaroid-photo scattered" data-animation="swing-in" style="--delay: 0s; --rotation: 3deg; --top: 70%; --left: 15%;">
+                <div class="photo-clip">📎</div>
+                <div class="polaroid-frame">
+                    <img src="img/foto8.jpg" alt="Photo 3">
+                    <div class="polaroid-caption">Cebelapa imut cii akuuu</div>
+                </div>
+            </div>
+
+            <!-- Photo 4 - Bottom Right -->
+            <div class="polaroid-photo scattered" data-animation="swing-in" style="--delay: 0s; --rotation: -6deg; --top: 80%; --left: 65%;">
+                <div class="photo-clip">📎</div>
+                <div class="polaroid-frame">
+                    <img src="img/foto9.jpg" alt="Photo 4">
+                    <div class="polaroid-caption">Masyaallah ukhtii</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- ============================================ -->
+<!-- REPLACE MEMORIES SECTION dengan ini -->
+
+    <!-- Memories Section -->
+    <section id="memories" class="memories-section" data-theme-section="light" data-transition="zoom">
+        <div class="section-header">
+            <span class="section-label">Memory Lane</span>
+            <h2 class="section-title">Beautiful Moments 💝</h2>
+        </div>
+
+        <!-- Memory Timeline -->
+        <div class="memory-timeline">
+            <!-- Memory 1 -->
+            <div class="memory-item" data-animation="fade-in-left">
+                <div class="memory-date">
+                    <span class="date-circle">🎂</span>
+                    <span class="date-text">Birthday</span>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-image">
+                        <img src="img/foto1.jpg" alt="Last Birthday">
+                    </div>
+                    <div class="memory-content">
+                        <h3>Amazing Year</h3>
+                        <p>Selamat ulang tahun ya! Semoga sehat terus, makin banyak rezekinya, dan bahagia selalu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 2 -->
+            <div class="memory-item" data-animation="fade-in-right">
+                <div class="memory-date">
+                    <span class="date-circle">🎉</span>
+                    <span class="date-text">fun  time</span>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-image">
+                        <img src="img/foto2.jpg" alt="Fun Moments">
+                    </div>
+                    <div class="memory-content">
+                        <h3>Proud of You</h3>
+                        <p>aku selalu ikut seneng dan bangga tiap liat buu guru dapet pencapaian atau hal-hal baik di hidup buu guru. Sukses terus ya!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 3 -->
+            <div class="memory-item" data-animation="fade-in-left">
+                <div class="memory-date">
+                    <span class="date-circle">📩</span>
+                    <span class="date-text">message</span>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-image">
+                        <img src="img/foto3.jpg" alt="Adventures">
+                    </div>
+                    <div class="memory-content">
+                        <h3>Pesan Admin</h3>
+                        <p>"Mau sejarang apa pun kita ngobrol, pokoknya kalau buu guru lagi butuh temen cerita atau butuh bantuan, just call me. I've always got your back, kapan pun itu."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 4 -->
+            <div class="memory-item" data-animation="fade-in-right">
+                <div class="memory-date">
+                    <span class="date-circle">🎊</span>
+                    <span class="date-text">Milestones</span>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-image">
+                        <img src="img/foto5.jpg" alt="Celebrations">
+                    </div>
+                    <div class="memory-content">
+                        <h3>Special Celebrations</h3>
+                        <p>Spesial buat hari ini, aku bakal stop jadi silent reader di medsos buu guru demi ngucapin: Selamat Hari Lahir! Seneng banget liat buu guru selalu punya pencapaian baru buat dirayain, meskipun aku cuma bisa ikut ngerayain lewat tombol like aja😅.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory 5 -->
+            <div class="memory-item" data-animation="fade-in-left">
+                <div class="memory-date">
+                    <span class="date-circle">❤️</span>
+                    <span class="date-text">Everyday</span>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-image">
+                        <img src="img/foto7.jpg" alt="Friendship">
+                    </div>
+                    <div class="memory-content">
+                        <h3>Precious Friendship</h3>
+                        <p>Di dunia yang isinya penuh orang datang dan pergi, buu guru tuh tetep jadi salah satu dari sedikit orang yang beneran aku anggap sahabat. Kita emang lagi sibuk ngejar mimpi masing-masing, tapi buu guru harus tahu kalau buu guru selalu punya tempat yang aman di hidup aku kapan pun buu guru butuh.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Line -->
+        <div class="timeline-line"></div>
+    </section>
+
+<!-- ========================================== -->
+<!-- COPY CODE INI dan REPLACE Wishes Section -->
+<!-- ========================================== -->
+
+    <!-- Wishes Section - ORIGINAL VERSION -->
+    <section id="wishes" class="services-section" data-theme-section="dark" data-transition="wave">
+        <div class="services-container">
+            <div class="services-header">
+                <span class="section-label">Birthday Wishes</span>
+                <h2 class="section-title">Our Wishes For You</h2>
+                <p class="services-intro">"Semoga di hari yang spesial ini buu guru dapetin semua kebahagiaan, kasih sayang, dan kejutan-kejutan keren yang emang pantes untuk dapetin. Semoga tahun depan jadi tahun yang bener-bener luar biasa buat buu guru!"</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Card 1: Love & Happiness -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Love & Happiness</h3>
+                    <p class="service-description">Semoga hari-hari ke depan selalu penuh cinta, bahagia terus, dan bisa selalu ngerasa puas sama semua hal baik di hidup buu guru!.</p>
+                </div>
+
+                <!-- Card 2: Joy & Laughter -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M9 9h.01M15 9h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Joy & Laughter</h3>
+                    <p class="service-description">Semoga setiap hari selalu ada alasan yang bikin senyum lebar, dan hidup ke depan selalu dipenuhin sama tawa lepas yang bener-bener bikin hati adem.</p>
+                </div>
+
+                <!-- Card 3: Dreams Come True -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Dreams Come True</h3>
+                    <p class="service-description">Semoga semua hal hebat yang lagi dikejar bisa terwujud jadi nyata, dan sukses selalu buat langkah ke depannya.</p>
+                </div>
+
+                <!-- Card 4: Bright Future -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2v6m0 12v2m9-9h-2M5 12H3m16.5-6.5l-1.5 1.5M6 18l-1.5 1.5m13 0L16 18M6 6L4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Bright Future</h3>
+                    <p class="service-description">Semoga jalan ke depan selalu dibuka lebar lewat peluang tanpa batas, dan penuh sama momen-momen indah yang seru buat diingat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Celebration Section - LIGHT MODE -->
+    <section id="celebration" class="about-section celebration-final" data-theme-section="light" data-transition="spiral">
+        <div class="about-container">
+            <div class="about-content">
+                <span class="section-label">Let's Celebrate</span>
+                <h2 class="section-title">Another Year of Amazing You!</h2>
+                <p class="about-text">"Hari ini bukan cuma soal ngerayain ulang tahun, tapi juga tentang betapa kerennya sosok yang punya hari spesial ini. Kebaikan, kehangatan, dan semangat positif yang ada selalu bisa nular ke orang-orang sekitar.</p>
+                <p class="about-text"> Mari kita rayakan semua hal unik hari ini, dan bersiap buat hal-hal menakjubkan yang bakal dateng!.</p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="stat-number">365</span>
+                        <span class="stat-label">Days of Awesomeness</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Happy Memories</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">100</span>
+                        <span class="stat-label">Reasons to Smile</span>
+                    </div>
+                </div>
+                <div class="final-message">
+                    <h3>🎂 Make a Wish! 🎂</h3>
+                    <p>May all your birthday wishes come true!</p>
+                    <button class="cake-btn" id="cake-animation">
+                        🎂 Blow the Candles! 
+                    </button>
+                    <!-- Tombol Make a Wish -->
+<a href="lv.html" class="make-wish-btn">Press the Button</a>
+
+<style>
+
+.make-wish-btn {
+    position: fixed;
+    bottom: 10px; /* jarak dari bawah */
+    left: 80%; /* center horizontal */
+    transform: translateX(-50%); /* center dengan transform */
+    padding: 15px 35px;
+    background: linear-gradient(45deg, #ff69b4, #ff1493); /* pink gradient */
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.5);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.make-wish-btn:hover {
+    transform: translateX(-50%) translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.7);
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+}
+</style>
+
+
+                </div>
+            </div>
+            <div class="about-image celebration-image">
+                <img src="https://images.unsplash.com/photo-1464047736614-af63643285bf?w=800&h=1000&fit=crop" alt="Celebration">
+                <div class="image-decoration">✨</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>🎂 Happy Birthday!</h3>
+                    <p>Making your special day even more memorable</p>
+                    <div class="birthday-quote">
+                        <p>"Tinggi badan emang lebih deket ke bumi, tapi justru itu yang bikin buu guru selalu grounded alias membumi"</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navigate</h4>
+                        <a href="#gallery">Photo Gallery</a>
+                        <a href="#memories">Memories</a>
+                        <a href="#wishes">Wishes</a>
+                        <a href="#celebration">Celebration</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>File Epstain</h4>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Button YouTube</title>
+
+<style>
+.youtube-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #ff0000;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,0,0,0.6);
+}
+
+.youtube-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255,0,0,0.9);
+}
+</style>
+</head>
+<body>
+
+<a href="https://youtube.com/shorts/VYl_huxZRZs" target="_blank" class="youtube-btn">
+    ▶ Rahasia
+</a>
+
+</body>
+</html>
+
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; #SupporterNumberOne</p>
+                <div class="footer-hearts">
+                    <span>❤️</span>
+                    <span>💕</span>
+                    <span>💖</span>
+                    <span>💝</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
